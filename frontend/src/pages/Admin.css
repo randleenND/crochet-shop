@@ -1,0 +1,37 @@
+.admin {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+}
+
+.admin__title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 2rem;
+    margin: 0 0 1.5rem;
+}
+
+.admin__tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.admin__tab {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: color-mix(in srgb, var(--ink) 60%, transparent);
+    border-bottom: 2px solid transparent;
+}
+
+.admin__tab--active {
+    color: var(--wool);
+    border-bottom-color: var(--wool);
+    font-weight: 500;
+}

@@ -1,0 +1,97 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 2rem;
+    background: var(--linen);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar__logo {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: lowercase;
+    white-space: nowrap;
+}
+
+.navbar__search {
+    flex: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: color-mix(in srgb, var(--ink) 5%, var(--linen));
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+}
+
+.navbar__search-icon {
+    width: 16px;
+    height: 16px;
+    color: color-mix(in srgb, var(--ink) 55%, transparent);
+    flex-shrink: 0;
+}
+
+.navbar__search input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.navbar__search input::placeholder {
+    color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.navbar__icons {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.navbar__icon-link {
+    display: flex;
+    color: var(--ink);
+    opacity: 0.7;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.navbar__icon-link svg {
+    width: 22px;
+    height: 22px;
+}
+
+.navbar__icon-link:hover {
+    opacity: 1;
+}
+
+.navbar__icon-link.active {
+    opacity: 1;
+    color: var(--wool);
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .navbar__search {
+        max-width: none;
+    }
+
+    .navbar__logo {
+        font-size: 1.05rem;
+    }
+}
