@@ -1,69 +1,131 @@
 .product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 2rem 1.5rem;
-    padding: 1rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.5rem, 4vw, 3rem) 3rem;
+}
+
+.product-grid__empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--charcoal-soft);
 }
 
 .product-card {
-    display: block;
-    text-decoration: none;
-    color: var(--ink);
-    border: 1px solid transparent;
-    border-radius: 6px;
-    padding: 1rem 1rem 1.25rem;
-    position: relative;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--duration-med) var(--ease-out),
+    box-shadow var(--duration-med) var(--ease-out);
+}
+
+.product-card--lavender {
+  background: var(--lavender-light);
+}
+
+.product-card--butter {
+  background: var(--butter-light);
+}
+
+.product-card--powder {
+  background: var(--powder-blue-light);
+}
+
+.product-card--mint {
+  background: var(--mint-light);
+}
+
+.product-card--pink {
+  background: var(--soft-pink-light);
 }
 
 .product-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 12px 28px rgba(36, 31, 27, 0.14);
-    border-color: color-mix(in srgb, var(--ink) 20%, transparent);
-    z-index: 5;
-    background: var(--linen);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--charcoal) 12%, transparent);
+  z-index: 5;
 }
 
 .product-card__image {
-    width: 100%;
-    height: 240px;
-    overflow: hidden;
-    border-radius: 4px;
-    margin-bottom: 0.9rem;
-    background: color-mix(in srgb, var(--ink) 5%, var(--linen));
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    color-mix(in srgb, var(--charcoal) 8%, transparent) 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-med) ease;
+}
+
+.product-card:hover .product-card__image::after {
+  opacity: 1;
 }
 
 .product-card__image img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    object-fit: cover !important;
-    display: block;
-    transition: transform 0.25s ease;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  display: block;
+  transition: transform 0.55s var(--ease-out);
 }
 
 .product-card:hover .product-card__image img {
-    transform: scale(1.03);
+  transform: scale(1.06);
+}
+
+.product-card__meta {
+  padding: 1.1rem 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .product-card__name {
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 500;
-    margin: 0 0 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin: 0;
+  line-height: 1.35;
 }
 
 .product-card__price {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--ink) 65%, transparent);
-    margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--charcoal-soft);
+  margin: 0;
 }
 
 @media (max-width: 600px) {
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem 1rem;
-        padding: 1rem 1rem 3rem;
-    }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .product-card__meta {
+    padding: 0.85rem 0.9rem 1rem;
+  }
+
+  .product-card__name {
+    font-size: 0.82rem;
+  }
 }

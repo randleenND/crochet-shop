@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import ProductList from "../components/ProductList.jsx";
 import CategoryStrip from "../components/CategoryStrip.jsx";
 import Pagination from "../components/Pagination.jsx";
-import heroImage from "../assets/hero-granny-square.jpg";
+import useReveal from "../hooks/useReveal.js";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 const PAGE_SIZE = 5;
@@ -16,6 +16,7 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [searchParams] = useSearchParams();
   const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
+  const productsRevealRef = useReveal();
 
   useEffect(() => {
     fetch(`${API_URL}/api/products`)
@@ -30,14 +31,10 @@ export default function Home() {
       });
   }, []);
 
-  // Reset to page 1 whenever the search term changes, so a new search
-  // doesn't strand the user on a page number that no longer has results.
   useEffect(() => {
     setPage(1);
   }, [searchQuery]);
 
-  // Build the category strip from whatever categories actually exist in the DB,
-  // normalizing case so "Hats" and "hats" collapse into one entry.
   const categories = useMemo(() => {
     const map = new Map();
     for (const p of products) {
@@ -75,10 +72,13 @@ export default function Home() {
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const start = (page - 1) * PAGE_SIZE;
   const visibleProducts = filteredProducts.slice(start, start + PAGE_SIZE);
+  const heroFeaturedImage =
+    products.find((p) => p.image_url)?.image_url ||
+    "https://placehold.co/800x1000/e8e2f8/2a2420?text=RRAND";
 
   const handleSelectCategory = (name) => {
     setSelectedCategory(name);
-    setPage(1); // reset to page 1 whenever the filter changes
+    setPage(1);
   };
 
   const emptyMessage = searchQuery
@@ -87,47 +87,87 @@ export default function Home() {
 
   return (
     <main className="shop">
-      <section
-        className="shop__hero"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
-        <div className="shop__hero-scrim" />
-        <div className="shop__hero-content">
-          <p className="shop__eyebrow">Made by hand, one stitch at a time</p>
-          <h1 className="shop__title">rrand.archive</h1>
-          <p className="shop__sub">
-            Small-batch pieces, worked slowly and sold as they're finished.
-          </p>
+      <section className="shop__hero" aria-label="RRAND hero">
+        <div className="shop__hero-bg" aria-hidden="true">
+          <div className="shop__hero-shape shop__hero-shape--lavender" />
+          <div className="shop__hero-shape shop__hero-shape--butter" />
+          <div className="shop__hero-shape shop__hero-shape--mint" />
+          <div className="shop__hero-shape shop__hero-shape--coral" />
+          <svg className="shop__hero-thread" viewBox="0 0 400 80" preserveAspectRatio="none">
+            <path
+              d="M0 40 Q100 10 200 45 T400 35"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+          </svg>
         </div>
-        <nav className="shop__crumb">
+
+        <div className="shop__hero-layout">
+          <div className="shop__hero-content">
+            <p className="shop__eyebrow">NEW AGE CROCHET</p>
+            <h1 className="shop__title">RRAND</h1>
+            <p className="shop__tagline">A WORLD OF COLOR + THREAD</p>
+            <p className="shop__sub">
+              Small-batch pieces, worked slowly and sold as they're finished.
+            </p>
+          </div>
+
+          <div className="shop__hero-visual">
+            <div className="shop__hero-frame">
+              <div className="shop__hero-frame-accent" aria-hidden="true" />
+              <img
+                className="shop__hero-image"
+                src={heroFeaturedImage}
+                alt=""
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+
+        <nav className="shop__crumb" aria-label="Breadcrumb">
           <span>Home</span>
           <span className="shop__crumb-sep">/</span>
           <span>Shop</span>
         </nav>
       </section>
 
-      <CategoryStrip
-        categories={categories}
-        selected={selectedCategory}
-        onSelectCategory={handleSelectCategory}
-      />
+      <section className="shop__categories" aria-label="Browse categories">
+        <CategoryStrip
+          categories={categories}
+          selected={selectedCategory}
+          onSelectCategory={handleSelectCategory}
+        />
+      </section>
 
-      {loading ? (
-        <p className="shop__status">Winding the yarn — loading products…</p>
-      ) : filteredProducts.length === 0 ? (
-        <p className="shop__status">{emptyMessage}</p>
-      ) : (
-        <>
-          <ProductList products={visibleProducts} />
-          <Pagination
-            currentPage={page}
-            totalPages={totalPages}
-            onPageChange={setPage}
-          />
-        </>
-      )}
+      <section
+        className="shop__products reveal"
+        ref={productsRevealRef}
+        aria-label="Shop products"
+      >
+        <header className="shop__products-header">
+          <p className="shop__products-eyebrow">Curated collection</p>
+          <h2 className="shop__products-title">Shop</h2>
+        </header>
 
-      <div className="shop__end-spacer" />
+        {loading ? (
+          <p className="shop__status">Winding the yarn — loading products…</p>
+        ) : filteredProducts.length === 0 ? (
+          <p className="shop__status">{emptyMessage}</p>
+        ) : (
+          <>
+            <ProductList products={visibleProducts} />
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              onPageChange={setPage}
+            />
+          </>
+        )}
+      </section>
+
+      <div className="shop__end-spacer" aria-hidden="true" />
     </main>
   );
 }

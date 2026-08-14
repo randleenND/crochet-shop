@@ -19,7 +19,8 @@ export default function Navbar() {
     return (
         <header className="navbar">
             <NavLink to="/" className="navbar__logo">
-                rrand.archive
+                <span className="navbar__logo-mark">RRAND</span>
+                <span className="navbar__logo-sub">archive</span>
             </NavLink>
 
             <form className="navbar__search" onSubmit={(e) => e.preventDefault()}>

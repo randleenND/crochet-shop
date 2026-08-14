@@ -1,97 +1,137 @@
 .navbar {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    padding: 1.25rem 2rem;
-    background: var(--linen);
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+  background: color-mix(in srgb, var(--cream) 92%, white);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--lavender) 25%, transparent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .navbar__logo {
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 500;
-    font-size: 1.25rem;
-    color: var(--ink);
-    text-decoration: none;
-    text-transform: lowercase;
-    white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.navbar__logo-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  letter-spacing: 0.06em;
+  color: var(--charcoal);
+}
+
+.navbar__logo-sub {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--lavender-deep);
+  margin-top: 0.15rem;
+  letter-spacing: 0.04em;
 }
 
 .navbar__search {
-    flex: 1;
-    max-width: 420px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: color-mix(in srgb, var(--ink) 5%, var(--linen));
-    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-    border-radius: 999px;
-    padding: 0.55rem 1rem;
+  flex: 1;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--cream);
+  border: 1.5px solid color-mix(in srgb, var(--lavender) 35%, transparent);
+  border-radius: 999px;
+  padding: 0.6rem 1.15rem;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.navbar__search:focus-within {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lavender) 18%, transparent);
 }
 
 .navbar__search-icon {
-    width: 16px;
-    height: 16px;
-    color: color-mix(in srgb, var(--ink) 55%, transparent);
-    flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--lavender-deep);
+  flex-shrink: 0;
 }
 
 .navbar__search input {
-    border: none;
-    background: none;
-    outline: none;
-    width: 100%;
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 0.9rem;
-    color: var(--ink);
+  border: none;
+  background: none;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--charcoal);
 }
 
 .navbar__search input::placeholder {
-    color: color-mix(in srgb, var(--ink) 45%, transparent);
+  color: color-mix(in srgb, var(--charcoal) 42%, transparent);
 }
 
 .navbar__icons {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .navbar__icon-link {
-    display: flex;
-    color: var(--ink);
-    opacity: 0.7;
-    transition: opacity 0.15s ease, color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--charcoal);
+  opacity: 0.75;
+  transition:
+    opacity var(--duration-fast) ease,
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 }
 
 .navbar__icon-link svg {
-    width: 22px;
-    height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .navbar__icon-link:hover {
-    opacity: 1;
+  opacity: 1;
+  background: var(--lavender-light);
+  transform: translateY(-1px);
 }
 
 .navbar__icon-link.active {
-    opacity: 1;
-    color: var(--wool);
+  opacity: 1;
+  color: var(--coral);
+  background: var(--coral-light);
 }
 
 @media (max-width: 640px) {
-    .navbar {
-        gap: 1rem;
-        padding: 1rem;
-    }
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.85rem 1rem;
+  }
 
-    .navbar__search {
-        max-width: none;
-    }
+  .navbar__search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    margin: 0;
+  }
 
-    .navbar__logo {
-        font-size: 1.05rem;
-    }
+  .navbar__logo-sub {
+    display: none;
+  }
 }
